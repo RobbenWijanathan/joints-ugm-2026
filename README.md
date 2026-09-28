@@ -2,21 +2,22 @@
 
 This repository contains our work for the JOINTS 2026 cinema ticket forecasting competition. The task is to predict daily `total_ticket` for each movie and cinema-cluster pair on days **D4-D10**, using the observed sales history from **D1-D3**.
 
-The Kaggle elimination round runs from **28 September to 12 October 2026**. Read the [competition brief](docs/competition-brief.md) and [15-day project plan](docs/timeline.md) before starting an experiment.
+The Kaggle elimination round runs from **28 September to 12 October 2026**. Read the [competition brief](docs/competition-brief.md), [15-day project plan](docs/timeline.md), and [experiment index](notebooks/readme.md) before starting an experiment.
 
 ## Setup
 
-Use Python 3.11 or 3.12.
+Use Python 3.11 or newer. Create a virtual environment:
 
 ```bash
 python -m venv .venv
-python -m pip install -r requirements.txt
 ```
 
-Activate the environment before working:
+Activate it:
 
 - PowerShell: `.venv\Scripts\Activate.ps1`
 - macOS/Linux: `source .venv/bin/activate`
+
+Then install dependencies with `python -m pip install -r requirements.txt`.
 
 The organizer datasets are stored in `dataset/` and tracked in this repository so every teammate uses the same inputs. Do not rename or modify the original CSV files. Store derived datasets under `dataset/processed/` with descriptive names.
 
@@ -25,7 +26,7 @@ The organizer datasets are stored in `dataset/` and tracked in this repository s
 | Path | Contents |
 | --- | --- |
 | `dataset/` | Original organizer CSVs and derived datasets. |
-| `notebooks/` | EDA, validation, experiments, and the final reproducible notebook. |
+| `notebooks/` | One numbered folder per modeling approach, with its notebook and short notes. |
 | `src/` | Reusable data preparation, feature, metric, and modeling code. |
 | `models/` | Saved trained models associated with submission candidates. |
 | `outputs/` | Predictions, evaluation results, and Kaggle submission files. |
@@ -36,10 +37,10 @@ The organizer datasets are stored in `dataset/` and tracked in this repository s
 ## Team workflow
 
 1. Choose a small task from the team issue list and create a short branch such as `analysis/weekend-patterns` or `feature/validation`.
-2. Use one primary owner per notebook to reduce merge conflicts. Name notebooks sequentially, for example `01_eda_ab.ipynb` and `02_validation_cd.ipynb`.
+2. Use one primary owner per approach to reduce merge conflicts. Keep its notebook and notes in `notebooks/approach_n/`, then update `notebooks/readme.md` with its status and validation score.
 3. Record the input files, seed, validation split, features, model settings, and local MASE for every experiment.
 4. Keep reusable logic in `src/`. Notebooks should focus on the experiment, explanation, and results.
-5. Use clear artifact names that connect a submission to its notebook and model, for example `submission_2026-10-09_lgbm_v03.csv` and `lgbm_v03.pkl`.
+5. Use matching names for submission and model artifacts, such as `approach_0_submission.csv` and `approach_0.pkl`.
 6. Open a pull request and ask another teammate to review it before merging into `main`.
 
 Datasets and useful artifacts are committed for collaboration. Avoid committing duplicate, temporary, or obsolete files. Standard GitHub repositories reject individual files larger than 100 MB, so use Git LFS or another agreed storage method if an artifact exceeds that limit.
