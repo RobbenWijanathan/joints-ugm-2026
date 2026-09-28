@@ -1,0 +1,31 @@
+# Local editor and environment
+.vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Organizer inputs and local derivatives
+/dataset/*.csv
+/dataset/processed/*
+!/dataset/processed/.gitkeep
+
+# Generated artifacts
+/models/*
+!/models/README.md
+/outputs/*
+!/outputs/README.md
+!/outputs/submissions/
+/outputs/submissions/*
+!/outputs/submissions/.gitkeep
+/tmp/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example

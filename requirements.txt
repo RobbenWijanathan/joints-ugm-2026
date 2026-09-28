@@ -1,0 +1,7 @@
+# Initial analysis environment; revise and freeze versions with the final notebook.
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+jupyterlab
