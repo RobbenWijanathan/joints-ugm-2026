@@ -1,3 +1,3 @@
 # Model files
 
-Store local fitted models here. Git ignores the artifacts; keep the exact model used for the organizer upload identifiable. The uploaded model file must be at most 200 MB.
+Store fitted models associated with meaningful submission candidates here. Use names that identify the approach and version, and record the producing notebook or commit. Remove obsolete duplicates before merging. The organizer accepts a model file of at most 200 MB, while standard GitHub repositories require Git LFS for individual files larger than 100 MB.

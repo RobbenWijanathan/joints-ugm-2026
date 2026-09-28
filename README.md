@@ -1,38 +1,57 @@
-# JOINTS 2026 Data Science - Cinema Ticket Forecasting
+# JOINTS 2026 Data Science Competition
 
-Forecast daily tickets sold for each movie and cinema cluster on days D4-D10 using the provided D1-D3 history. The elimination round runs **28 September-12 October 2026**. See [competition brief](docs/competition-brief.md) and [15-day plan](docs/timeline.md) before starting analysis.
+This repository contains our work for the JOINTS 2026 cinema ticket forecasting competition. The task is to predict daily `total_ticket` for each movie and cinema-cluster pair on days **D4-D10**, using the observed sales history from **D1-D3**.
 
-## Get started
+The Kaggle elimination round runs from **28 September to 12 October 2026**. Read the [competition brief](docs/competition-brief.md) and [15-day project plan](docs/timeline.md) before starting an experiment.
 
-1. Use Python 3.11 or 3.12. Create a virtual environment: `python -m venv .venv`.
-2. Activate it (`.venv\Scripts\Activate.ps1` on PowerShell, or `source .venv/bin/activate` on macOS/Linux).
-3. Install dependencies: `python -m pip install -r requirements.txt`.
-4. Keep the seven organizer CSVs in `dataset/` with their original names. They are local inputs and are ignored by Git. Ask the team lead for access through the official competition channel; do not commit or redistribute them.
-5. Start with an assigned notebook in `notebooks/`. Record the validation split, seed, metric, and result for every experiment.
+## Setup
 
-No modeling code is included yet. The first implementation task is a leakage-safe validation split that simulates D1-D3 known and D4-D10 unknown.
+Use Python 3.11 or 3.12.
+
+```bash
+python -m venv .venv
+python -m pip install -r requirements.txt
+```
+
+Activate the environment before working:
+
+- PowerShell: `.venv\Scripts\Activate.ps1`
+- macOS/Linux: `source .venv/bin/activate`
+
+The organizer datasets are stored in `dataset/` and tracked in this repository so every teammate uses the same inputs. Do not rename or modify the original CSV files. Store derived datasets under `dataset/processed/` with descriptive names.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| `dataset/` | Original organizer CSVs and derived datasets. |
+| `notebooks/` | EDA, validation, experiments, and the final reproducible notebook. |
+| `src/` | Reusable data preparation, feature, metric, and modeling code. |
+| `models/` | Saved trained models associated with submission candidates. |
+| `outputs/` | Predictions, evaluation results, and Kaggle submission files. |
+| `figures/` | Selected charts for the notebook and finalist presentation. |
+| `reports/` | Decision notes and, if qualified, the final presentation. |
+| `docs/` | Competition summary, rules, and project timeline. |
 
 ## Team workflow
 
-- Open a GitHub issue or agree on a small task, then work on a short branch such as `feature/validation` or `analysis/weekend-patterns`.
-- Keep raw inputs in `dataset/`, reusable code in `src/`, and one main experiment per notebook. Name notebooks `01_topic_initials.ipynb`, `02_topic_initials.ipynb`, etc. Avoid editing the same notebook simultaneously.
-- Write the seed, input files, validation design, features, model settings, and MASE in the notebook. Commit only notebooks that run cleanly from top to bottom and contain clear explanations and visuals.
-- Share results and changes through pull requests; have another teammate review before merging to `main`. Keep final submission candidates and their corresponding notebook/model version identifiable.
-- Respect the organizer's **three Kaggle submissions per day** limit, external-data ban, and reproducibility checks. See the brief for details.
+1. Choose a small task from the team issue list and create a short branch such as `analysis/weekend-patterns` or `feature/validation`.
+2. Use one primary owner per notebook to reduce merge conflicts. Name notebooks sequentially, for example `01_eda_ab.ipynb` and `02_validation_cd.ipynb`.
+3. Record the input files, seed, validation split, features, model settings, and local MASE for every experiment.
+4. Keep reusable logic in `src/`. Notebooks should focus on the experiment, explanation, and results.
+5. Use clear artifact names that connect a submission to its notebook and model, for example `submission_2026-10-09_lgbm_v03.csv` and `lgbm_v03.pkl`.
+6. Open a pull request and ask another teammate to review it before merging into `main`.
 
-## Repository map
+Datasets and useful artifacts are committed for collaboration. Avoid committing duplicate, temporary, or obsolete files. Standard GitHub repositories reject individual files larger than 100 MB, so use Git LFS or another agreed storage method if an artifact exceeds that limit.
 
-| Path | Purpose |
-| --- | --- |
-| `dataset/` | Organizer CSVs, local processed data, and schema notes. CSVs are ignored. |
-| `notebooks/` | EDA, validation, experiments, and final reproducible notebook. |
-| `src/` | Reusable preparation, feature, metric, and modeling code when implemented. |
-| `models/` | Local trained model files; ignored by Git. |
-| `outputs/` | Local predictions and submission CSVs; ignored by Git. |
-| `figures/` | Selected charts for the notebook and possible finalist presentation. |
-| `reports/` | Submission notes and, if qualified, the presentation deck. |
-| `docs/` | Competition rules and dated work plan. |
+## Competition requirements
 
-## Submission checkpoints
+- The submission file must contain exactly `id,total_ticket` and preserve the IDs and row order from `sample_submission.csv`.
+- The custom MASE metric is lower-is-better and scales each error using that movie-cluster pair's average D1-D3 ticket sales, with a minimum scale of 1.
+- The elimination score consists of **90% Kaggle leaderboard score and 10% notebook assessment**.
+- Kaggle submissions are limited to **three per day**.
+- External datasets are prohibited. Public pretrained models are allowed only when their source and use are documented.
+- Every randomized step must use a fixed seed. The final notebook must run from start to finish and reproduce the submitted predictions.
+- The organizer upload requires the final `.ipynb` notebook and a model file no larger than **200 MB**.
 
-The Kaggle file must have exactly `id,total_ticket` in the sample submission's row order. The website submission also requires a runnable `.ipynb` notebook and model file (maximum **200 MB**). Set seeds for every randomized step and confirm a clean rerun reproduces the predictions. Check the official Kaggle page and organizer website for the exact closing **time**; the supplied guidebook gives the date but not an hour.
+Before the deadline, rerun the final notebook in a clean environment, verify the submission schema and row count, confirm the saved model matches the selected submission, and upload early. Check the live competition page for the exact closing time because the supplied guidebook states only the date.
