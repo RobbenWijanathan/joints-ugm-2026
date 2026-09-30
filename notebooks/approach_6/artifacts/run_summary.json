@@ -1,0 +1,366 @@
+{
+  "seed": 2026,
+  "python": "3.14.5",
+  "versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.0",
+    "catboost": "1.2.10"
+  },
+  "base_parameters": {
+    "loss": "absolute_error",
+    "max_iter": 120,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "learning_rate": 0.08,
+    "early_stopping": false,
+    "random_state": 2026
+  },
+  "residual_parameters": {
+    "loss_function": "MAE",
+    "iterations": 350,
+    "depth": 4,
+    "learning_rate": 0.035,
+    "l2_leaf_reg": 20,
+    "random_strength": 1,
+    "random_seed": 2026,
+    "thread_count": 4,
+    "task_type": "CPU",
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "base_features": [
+    "total_ticket_d1",
+    "total_ticket_d2",
+    "total_ticket_d3",
+    "occupation_rate_d1",
+    "occupation_rate_d2",
+    "occupation_rate_d3",
+    "total_show_d1",
+    "total_show_d2",
+    "total_show_d3",
+    "ticket_mean",
+    "ticket_change",
+    "horizon",
+    "day_of_week",
+    "is_holiday",
+    "ticket_price_ceiling"
+  ],
+  "residual_B_features": [
+    "base_normalized_prediction",
+    "base_ticket_prediction",
+    "horizon",
+    "scale",
+    "day_of_week",
+    "ticket_price_ceiling",
+    "cinema_ids",
+    "city_name",
+    "genre",
+    "age_rating",
+    "day_tipe",
+    "holiday_tipe",
+    "holiday_name"
+  ],
+  "residual_C_features": [
+    "base_normalized_prediction",
+    "base_ticket_prediction",
+    "horizon",
+    "scale",
+    "day_of_week",
+    "ticket_price_ceiling",
+    "cinema_ids",
+    "city_name",
+    "genre",
+    "age_rating",
+    "day_tipe",
+    "holiday_tipe",
+    "holiday_name",
+    "movie_ticket_d1",
+    "movie_ticket_d2",
+    "movie_ticket_d3",
+    "movie_ticket_sum_3d",
+    "movie_ticket_mean_3d",
+    "movie_ticket_slope",
+    "movie_ticket_ratio_21",
+    "movie_ticket_ratio_32",
+    "movie_show_d1",
+    "movie_show_d2",
+    "movie_show_d3",
+    "movie_occupancy_d1",
+    "movie_occupancy_d2",
+    "movie_occupancy_d3",
+    "movie_city_ticket_d1",
+    "movie_city_ticket_d2",
+    "movie_city_ticket_d3",
+    "movie_city_ticket_sum_3d",
+    "movie_city_ticket_slope",
+    "cinema_share_movie_d1",
+    "cinema_share_movie_d2",
+    "cinema_share_movie_d3",
+    "city_share_movie_d1",
+    "city_share_movie_d2",
+    "city_share_movie_d3"
+  ],
+  "historical_rows": 35959,
+  "inner_oof_rows": 20783,
+  "outer_oof_rows": 18116,
+  "approach_0_original_holdout_mase": 0.9092296224988977,
+  "selected_feature_set": "B",
+  "selected_alpha": 0.0,
+  "base_oof_mase": 0.7654404826783727,
+  "selected_oof_mase": 0.7654404826783727,
+  "ablation": [
+    {
+      "approach": "A_base",
+      "pooled_mase": 0.7654404826783727,
+      "mean_fold_mase": 0.7776107227821285,
+      "delta_vs_base": 0.0,
+      "fold_1": 0.6640994647434166,
+      "fold_2": 0.7515294446180235,
+      "fold_3": 0.9172032589849454
+    },
+    {
+      "approach": "B_raw",
+      "pooled_mase": 0.8336905401479727,
+      "mean_fold_mase": 0.8397927040068924,
+      "delta_vs_base": 0.0682500574696,
+      "fold_1": 0.7711447607079343,
+      "fold_2": 0.8756976090980283,
+      "fold_3": 0.8725357422147147
+    },
+    {
+      "approach": "C_raw",
+      "pooled_mase": 0.8266380970858036,
+      "mean_fold_mase": 0.8360733982286678,
+      "delta_vs_base": 0.06119761440743088,
+      "fold_1": 0.7446600274802175,
+      "fold_2": 0.8300917656748605,
+      "fold_3": 0.9334684015309255
+    },
+    {
+      "approach": "D_selected",
+      "pooled_mase": 0.7654404826783727,
+      "mean_fold_mase": 0.7776107227821285,
+      "delta_vs_base": 0.0,
+      "fold_1": 0.6640994647434166,
+      "fold_2": 0.7515294446180235,
+      "fold_3": 0.9172032589849454
+    }
+  ],
+  "alpha_search": [
+    {
+      "feature_set": "B",
+      "alpha": 0.0,
+      "pooled_mase": 0.7654404826783727,
+      "mean_fold_mase": 0.7776107227821285,
+      "delta_vs_base": 0.0,
+      "improved_folds": 0,
+      "fold_1": 0.6640994647434166,
+      "fold_2": 0.7515294446180235,
+      "fold_3": 0.9172032589849454
+    },
+    {
+      "feature_set": "B",
+      "alpha": 0.1,
+      "pooled_mase": 0.7671252430551111,
+      "mean_fold_mase": 0.7787750071013293,
+      "delta_vs_base": 0.00168476037673837,
+      "improved_folds": 1,
+      "fold_1": 0.6693382810825053,
+      "fold_2": 0.7570650006146314,
+      "fold_3": 0.9099217396068511
+    },
+    {
+      "feature_set": "B",
+      "alpha": 0.2,
+      "pooled_mase": 0.77016909082622,
+      "mean_fold_mase": 0.7812262435642218,
+      "delta_vs_base": 0.0047286081478472575,
+      "improved_folds": 1,
+      "fold_1": 0.6763912098558932,
+      "fold_2": 0.7646500940299628,
+      "fold_3": 0.9026374268068094
+    },
+    {
+      "feature_set": "B",
+      "alpha": 0.3,
+      "pooled_mase": 0.7747332686984028,
+      "mean_fold_mase": 0.785236050297092,
+      "delta_vs_base": 0.00929278602003003,
+      "improved_folds": 1,
+      "fold_1": 0.6844378537658645,
+      "fold_2": 0.7745809218892443,
+      "fold_3": 0.8966893752361669
+    },
+    {
+      "feature_set": "B",
+      "alpha": 0.5,
+      "pooled_mase": 0.7871394317009345,
+      "mean_fold_mase": 0.7964532169930574,
+      "delta_vs_base": 0.021698949022561753,
+      "improved_folds": 1,
+      "fold_1": 0.7044135929576185,
+      "fold_2": 0.7980777373947449,
+      "fold_3": 0.8868683206268088
+    },
+    {
+      "feature_set": "B",
+      "alpha": 0.75,
+      "pooled_mase": 0.8081340232621901,
+      "mean_fold_mase": 0.8159279072563722,
+      "delta_vs_base": 0.04269354058381736,
+      "improved_folds": 1,
+      "fold_1": 0.7346726276902215,
+      "fold_2": 0.8349686493032651,
+      "fold_3": 0.8781424447756303
+    },
+    {
+      "feature_set": "B",
+      "alpha": 1.0,
+      "pooled_mase": 0.8336905401479727,
+      "mean_fold_mase": 0.8397927040068924,
+      "delta_vs_base": 0.0682500574696,
+      "improved_folds": 1,
+      "fold_1": 0.7711447607079343,
+      "fold_2": 0.8756976090980283,
+      "fold_3": 0.8725357422147147
+    },
+    {
+      "feature_set": "C",
+      "alpha": 0.0,
+      "pooled_mase": 0.7654404826783727,
+      "mean_fold_mase": 0.7776107227821285,
+      "delta_vs_base": 0.0,
+      "improved_folds": 0,
+      "fold_1": 0.6640994647434166,
+      "fold_2": 0.7515294446180235,
+      "fold_3": 0.9172032589849454
+    },
+    {
+      "feature_set": "C",
+      "alpha": 0.1,
+      "pooled_mase": 0.7673899746742393,
+      "mean_fold_mase": 0.7794192567533806,
+      "delta_vs_base": 0.0019494919958665813,
+      "improved_folds": 1,
+      "fold_1": 0.6666803043452958,
+      "fold_2": 0.7559043752058973,
+      "fold_3": 0.9156730907089489
+    },
+    {
+      "feature_set": "C",
+      "alpha": 0.2,
+      "pooled_mase": 0.770882907390064,
+      "mean_fold_mase": 0.7827534331868184,
+      "delta_vs_base": 0.005442424711691318,
+      "improved_folds": 1,
+      "fold_1": 0.6710013339951459,
+      "fold_2": 0.7616404383520458,
+      "fold_3": 0.9156185272132635
+    },
+    {
+      "feature_set": "C",
+      "alpha": 0.3,
+      "pooled_mase": 0.7758900873074986,
+      "mean_fold_mase": 0.7875951017174941,
+      "delta_vs_base": 0.01044960462912592,
+      "improved_folds": 0,
+      "fold_1": 0.6770361700065223,
+      "fold_2": 0.7683002088114179,
+      "fold_3": 0.9174489263345423
+    },
+    {
+      "feature_set": "C",
+      "alpha": 0.5,
+      "pooled_mase": 0.7866565185274074,
+      "mean_fold_mase": 0.7978072076571251,
+      "delta_vs_base": 0.021216035849034642,
+      "improved_folds": 0,
+      "fold_1": 0.6915253332977733,
+      "fold_2": 0.7834286281142677,
+      "fold_3": 0.9184676615593343
+    },
+    {
+      "feature_set": "C",
+      "alpha": 0.75,
+      "pooled_mase": 0.8054527666774418,
+      "mean_fold_mase": 0.8158868806643712,
+      "delta_vs_base": 0.04001228399906909,
+      "improved_folds": 0,
+      "fold_1": 0.7156950759261148,
+      "fold_2": 0.8055211290451305,
+      "fold_3": 0.9264444370218684
+    },
+    {
+      "feature_set": "C",
+      "alpha": 1.0,
+      "pooled_mase": 0.8266380970858036,
+      "mean_fold_mase": 0.8360733982286678,
+      "delta_vs_base": 0.06119761440743088,
+      "improved_folds": 0,
+      "fold_1": 0.7446600274802175,
+      "fold_2": 0.8300917656748605,
+      "fold_3": 0.9334684015309255
+    }
+  ],
+  "top_residual_features": [
+    {
+      "feature": "genre",
+      "importance": 44.27703041597158
+    },
+    {
+      "feature": "base_normalized_prediction",
+      "importance": 19.432257476833136
+    },
+    {
+      "feature": "scale",
+      "importance": 16.007313741365685
+    },
+    {
+      "feature": "day_tipe",
+      "importance": 7.510642200656381
+    },
+    {
+      "feature": "age_rating",
+      "importance": 6.782276638504798
+    },
+    {
+      "feature": "holiday_name",
+      "importance": 2.0217910104543106
+    },
+    {
+      "feature": "horizon",
+      "importance": 1.9345733346223322
+    },
+    {
+      "feature": "base_ticket_prediction",
+      "importance": 0.8040239840811043
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.8030811567045196
+    },
+    {
+      "feature": "cinema_ids",
+      "importance": 0.29450850361731673
+    },
+    {
+      "feature": "city_name",
+      "importance": 0.1033410843230718
+    },
+    {
+      "feature": "holiday_tipe",
+      "importance": 0.024925197067307666
+    }
+  ],
+  "submission_rows": 72611,
+  "input_sha256": {
+    "train.csv": "42099cd39bdbabb32bf756cf19d04908ecaa8d89774b3c658ac1442dc4c58bb5",
+    "test_history.csv": "566618df9c7db88f38082b7cfc96f886c6b5f1758d9940e731da7394666542e5",
+    "test.csv": "11dbecc058ffcceb7573b19c13846f0672574c9d1c3e38955b53dc784604b971",
+    "sample_submission.csv": "9c4373d5543934b5cf1396ae88940822fef2e0d3db53b0b3e81a4f93c4b900a3",
+    "movies.csv": "d9506bb70231ee99f538b317e4012eb13776a9858f07a6cff102c377fa1ec07e",
+    "holidays.csv": "d99f3abe28e099e3a63f5d8642fb77aaa6322766109f75df327a6839193c3561",
+    "ticket_prices.csv": "de8df1a07957709a858be748c474587e3890091a6a6b36b642a7b7f059700b8b"
+  }
+}
