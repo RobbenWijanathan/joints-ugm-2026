@@ -1,0 +1,76 @@
+{
+  "seed": 2026,
+  "public_reference_only": {
+    "A0": 0.54384,
+    "A9": 0.51756,
+    "A12_B": 0.5265
+  },
+  "canonical_distance": {
+    "exact": 0.17025682834684386,
+    "canonical": 0.16877233325851337
+  },
+  "selected_definition_audit": "canonical",
+  "changed_title_origins": 17,
+  "domain_auc": 0.9531784282734441,
+  "domain_auc_folds": [
+    0.9555928274080807,
+    0.8944115435232186,
+    0.9523655313514291,
+    0.9743352655324032,
+    0.9800014147022935
+  ],
+  "top_shifted_features": [
+    "movie_show_d1",
+    "active_cinemas_d1",
+    "opening_weekday",
+    "movie_occupancy_d1",
+    "active_cities_d1",
+    "shows_d3",
+    "movie_ticket_d2",
+    "movie_ticket_ratio_21",
+    "active_cities_d2",
+    "ticket_min_3d",
+    "movie_occupancy_d2",
+    "opening_zero_count",
+    "active_cinemas_d2",
+    "active_cities_d3",
+    "movie_show_d2"
+  ],
+  "selected_new": "exact_filter90",
+  "selected_blend_expert": "movie_smoothed",
+  "selected_blend_new_weight": 0.4,
+  "selected_blend_preserves_a9_zeros": true,
+  "alternative_hurdle": "hurdle_040",
+  "test_zero_rates": {
+    "A": 0.1038410158240487,
+    "B": 0.40734874881216343,
+    "C": 0.4860007436889727
+  },
+  "shadow_scores": {
+    "exact_unweighted": 0.9707771363160794,
+    "exact_smallleaf": 0.9750607871395435,
+    "exact_largeleaf": 0.9688494948015154,
+    "exact_weight3": 0.930449848649819,
+    "exact_weight5": 0.9235907987214291,
+    "exact_weight10": 0.9242263560909214,
+    "exact_complete": 0.9962985513522045,
+    "exact_complete_weight5": 0.8983913877477299,
+    "exact_filter90": 0.9613611576541649,
+    "exact_filter75": 0.9499490100452976,
+    "exact_filter50": 1.0602490399508409,
+    "exact_ratio": 2.013716783497451,
+    "canonical_norm": 1.0868003133110098,
+    "hurdle_050": 1.039914460853228,
+    "movie_d3": 1.024695276438277,
+    "movie_weighted": 1.0529173562620353,
+    "movie_smoothed": 1.027054589513152,
+    "hurdle_040": 1.000315708390661,
+    "hurdle_045": 1.0177337236639856,
+    "hurdle_055": 1.046799575323238,
+    "hurdle_060": 1.0647063705657367,
+    "Approach 9 frozen": 0.8660560690757179,
+    "selected_blend": 0.8663384117635515
+  },
+  "selection_uses_shadow_labels": false,
+  "holdout_was_inspected_during_blend_design": true
+}
