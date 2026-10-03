@@ -1,0 +1,29 @@
+{
+  "seed": 2026,
+  "offsets": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+  ],
+  "parameters": {
+    "objective": "regression_l1",
+    "n_estimators": 125,
+    "learning_rate": 0.045,
+    "num_leaves": 15,
+    "min_child_samples": 65,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 4,
+    "reg_alpha": 0.1,
+    "random_state": 2026,
+    "n_jobs": 4,
+    "verbosity": -1
+  },
+  "source_sha256": "b4e2d81025c032acd0ac4fb5fb809f2ac03453ec0295becfb1cc3a66513f0ab6",
+  "chosen": "blend_20",
+  "rows_rolling": 298305,
+  "rows_oof": 25571
+}

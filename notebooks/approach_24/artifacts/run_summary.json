@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "source_A15_sha256": "b4e2d81025c032acd0ac4fb5fb809f2ac03453ec0295becfb1cc3a66513f0ab6",
+  "public_champion_A15_B": 0.50631,
+  "public_A21_blends": {
+    "weight_0.10": 0.50704,
+    "weight_0.20": 0.50894
+  },
+  "operation_supported": true,
+  "eligible_blends": [],
+  "selected_submissions": [],
+  "historical_rows": 35959,
+  "validation_rows": 25571,
+  "test_rows": 72611,
+  "selection": "Folds 1-4 selection score; five-fold and latest-fold improvement gates.",
+  "latest_fold_caution": "Previously inspected by earlier approaches; not a pristine holdout.",
+  "no_automl": true,
+  "saved_models_inference_verified": true,
+  "elapsed_seconds": 26.692644357681274
+}

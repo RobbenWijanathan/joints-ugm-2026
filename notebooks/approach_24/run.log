@@ -1,0 +1,48 @@
+train: 138,959 rows; 0 missing cells
+test_history: 32,323 rows; 0 missing cells
+test: 72,611 rows; 0 missing cells
+sample_submission: 72,611 rows; 0 missing cells
+movies: 397 rows; 3 missing cells
+holidays: 366 rows; 348 missing cells
+ticket_prices: 207 rows; 0 missing cells
+Historical titles/pairs/target rows: 227 5137 35959
+Test titles/pairs/target rows: 160 10373 72611
+Complete D1-D3 pair fraction: historical 0.3486 test 0.9114
+Fold 1: 48 prior films, 19 validation films, 4,564 target rows
+Fold 2: 67 prior films, 15 validation films, 2,891 target rows
+Fold 3: 82 prior films, 35 validation films, 7,119 target rows
+Fold 4: 118 prior films, 35 validation films, 5,719 target rows
+Fold 5: 146 prior films, 43 validation films, 5,278 target rows
+Capacity audit: {'historical_rows': 35959, 'positive_future_rows': 21605, 'test_complete_opening_fraction': 0.9114046081172275, 'history_complete_opening_fraction': 0.3486470702744793, 'opening_capacity_valid_fraction': 0.9980533385244306, 'test_capacity_valid_fraction': 0.9996143834956136, 'capacity_ratio_median': 0.9851223397194814, 'capacity_ratio_p10': 0.6801263955233299, 'capacity_ratio_p90': 1.1450490610165123, 'capacity_ratio_within_10pct': 0.5700995140013886, 'oracle_operations_proxy_mase': 0.2520082133971836, 'oracle_caution': 'Uses actual future operations only for an audit, never a test feature.'}
+Operations fold 1: 9,933 earlier rows -> 4,564 validation rows
+Operations fold 2: 13,272 earlier rows -> 2,891 validation rows
+Operations fold 3: 16,086 earlier rows -> 7,119 validation rows
+Operations fold 4: 23,954 earlier rows -> 5,719 validation rows
+Operations fold 5: 28,301 earlier rows -> 5,278 validation rows
+Operation audit: {'active_rate': 0.5417074029173673, 'active_brier': 0.20513468936598386, 'active_earlier_film_rate_brier': 0.2675980465085495, 'show_mae_expected': 3.3962295672480445, 'show_mae_persist_D3': 4.036525751828243, 'show_mae_active': 4.608742720569602, 'show_mae_active_persist_D3': 5.533569159688132, 'occ_mae_expected': 11.337560199011886, 'occ_mae_persist_D3': 13.822380822024948, 'occ_mae_active': 12.112630970807302, 'occ_mae_active_persist_D3': 15.986603378573491, 'fold1_show_mae': 5.782508492832418, 'fold1_show_persist_mae': 6.049737072743207, 'fold1_occ_active_mae': 12.370206391325894, 'fold1_occ_active_persist_mae': 23.224908965991066, 'fold2_show_mae': 3.0612650581546443, 'fold2_show_persist_mae': 3.8318920788654447, 'fold2_occ_active_mae': 10.026963612552088, 'fold2_occ_active_persist_mae': 14.602240215924427, 'fold3_show_mae': 3.192973504557263, 'fold3_show_persist_mae': 2.881724961370979, 'fold3_occ_active_mae': 11.570192326784355, 'fold3_occ_active_persist_mae': 10.441426748883691, 'fold4_show_mae': 2.2913191500762533, 'fold4_show_persist_mae': 3.827067669172932, 'fold4_occ_active_mae': 11.979622437960854, 'fold4_occ_active_persist_mae': 14.89611567635904, 'fold5_show_mae': 2.987621754728733, 'fold5_show_persist_mae': 4.1923076923076925, 'fold5_occ_active_mae': 13.727549703813551, 'fold5_occ_active_persist_mae': 20.051915987998285}
+Strict structural gate: True submission-eligible blends: []
+# Approach 24 measured results
+
+**Public champion:** A15-B = 0.50631. No Approach 24 public score is known.
+
+## Audit
+
+- Opening capacity within 10% of future implied capacity on 57.0% of positive historical rows.
+- Capacity with actual future operations (audit only): 0.252008 historical MASE.
+- Show MAE, model versus D3 persistence: 3.3962 versus 4.0365.
+- Occupancy MAE on active days, model versus D3 persistence: 12.1126 versus 15.9866.
+- Active-show Brier: 0.2051; earlier-film rate baseline 0.2676.
+- Fold 3 is a failure case: both show and active-day occupancy forecasts lose to D3 persistence there.
+
+## Why ticket reconstruction fails
+
+- Zero-sale days: 45.8% of validation rows.
+- Scaled error on zero-sale days: structural 0.775656 versus A15-B 0.211961.
+- Scaled error on positive-sale days: structural 1.399472 versus A15-B 1.479576.
+Structural reconstruction helps on selling days, but its soft activity probability leaves nonzero forecasts on too many zero days. A hard activity threshold and preserving A15-B zeros were tested; neither closes the total error gap.
+
+## Ticket validation
+
+| Candidate | Ordinary | Complete history | Domain weighted | Latest fold | Fold wins vs A15-B | Error correlation with A15-B |
+|---|---:|---:|---:|---:|---:|---:|
+Finished in seconds: 27.3

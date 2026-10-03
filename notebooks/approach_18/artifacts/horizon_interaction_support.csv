@@ -1,0 +1,7 @@
+segment,rows,movie_weight
+<=200 / early D4-D5,5444,0.6
+<=200 / middle D6-D7,5444,0.0
+<=200 / late D8-D10,8166,0.0
+>200 / early D4-D5,1862,0.6
+>200 / middle D6-D7,1862,0.2
+>200 / late D8-D10,2793,0.0
