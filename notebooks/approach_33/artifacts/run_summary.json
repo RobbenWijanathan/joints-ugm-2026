@@ -1,0 +1,28 @@
+{
+  "seed": 2026,
+  "metric_config": "metric",
+  "metric_target": "log_l2",
+  "feature_stages": [],
+  "complete_weighting": false,
+  "recruit_mase": 2.5113037193960475,
+  "seven_mase": 0.9571476816767576,
+  "normalized_l1_mase": 0.9723070123800958,
+  "global_mase": 0.9612006438755322,
+  "champion_mase": 0.8921565410667857,
+  "seven_complete_mase": 0.4023659730894068,
+  "signed_error_correlation": 0.9880653713675814,
+  "best_blend": {
+    "weight": 0.1,
+    "zero_mask": true,
+    "mase": 0.8894858103995665,
+    "selection_mase": 0.8978060858411918
+  },
+  "event_supported": false,
+  "event_multiplier": 0.9,
+  "submissions": [
+    "submission_A.csv",
+    "submission_B.csv",
+    "submission_C.csv"
+  ],
+  "runtime_seconds": 229.4
+}

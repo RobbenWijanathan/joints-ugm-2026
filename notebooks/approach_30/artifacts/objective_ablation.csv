@@ -1,0 +1,9 @@
+fold,objective,family,mase,rows
+1,regression_l1,direct,1.7108851585039626,4564
+1,regression_l1,recursive,1.691411139640139,4564
+1,tweedie,direct,1.6940310018981917,4564
+1,tweedie,recursive,1.6757230692519298,4564
+2,regression_l1,direct,1.1896970789053896,2891
+2,regression_l1,recursive,1.3699928245812765,2891
+2,tweedie,direct,1.1772773588169925,2891
+2,tweedie,recursive,1.5084398354948556,2891

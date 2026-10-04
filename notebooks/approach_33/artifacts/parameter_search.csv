@@ -1,0 +1,7 @@
+config,target,fold,mase,rows,n_estimators,objective,num_leaves,max_depth,min_child_samples,learning_rate,colsample_bytree,subsample,subsample_freq
+metric_small,log_l2,1,1.7747562126612004,4564,80,regression_l1,31,6,50,0.03,0.8,0.8,1
+metric_small,log_l2,2,0.8713028931910709,2891,80,regression_l1,31,6,50,0.03,0.8,0.8,1
+metric,log_l2,1,1.7742713063621023,4564,84,regression_l1,63,8,50,0.03,0.8,0.8,1
+metric,log_l2,2,0.8639016941760981,2891,84,regression_l1,63,8,50,0.03,0.8,0.8,1
+metric_large,log_l2,1,1.7863035157997862,4564,211,regression_l1,127,9,100,0.015,0.6,0.8,1
+metric_large,log_l2,2,0.8522137177487733,2891,211,regression_l1,127,9,100,0.015,0.6,0.8,1

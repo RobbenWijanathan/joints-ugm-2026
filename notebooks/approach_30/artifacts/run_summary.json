@@ -1,0 +1,42 @@
+{
+  "source": "Mcompetitions/M5-methods Code of Winning Methods/A1",
+  "source_prefix_sha256": "b4e2d81025c032acd0ac4fb5fb809f2ac03453ec0295becfb1cc3a66513f0ab6",
+  "seed": 2026,
+  "episode": "exact title first recorded date; test D4 minus 3",
+  "public_reference_only": {
+    "A27": 0.50565,
+    "A15_B": 0.50631
+  },
+  "selected_basis": "city_name",
+  "genre_groups": 6,
+  "route_min_films": [
+    10,
+    5,
+    5
+  ],
+  "objective": "regression_l1",
+  "calendar": "full",
+  "inner_iterations": {
+    "regression_l1": 88,
+    "tweedie": 55
+  },
+  "model_counts_oof": {
+    "P1": 40,
+    "P2": 40,
+    "P3": 40
+  },
+  "model_counts_final": {
+    "P1": 8,
+    "P2": 8,
+    "P3": 8
+  },
+  "selected_six_blend": "equal_six",
+  "selected_champion_blend": null,
+  "submissions": [
+    "submission_A.csv"
+  ],
+  "elapsed_seconds": 63.32038690000263,
+  "peak_memory_mb": null,
+  "champion_oof_mase": 0.8921565410667857,
+  "m5_equal_oof_mase": 1.0090540421672294
+}
