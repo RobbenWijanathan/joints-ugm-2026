@@ -1,0 +1,14 @@
+{
+  "historical_rows": 35959,
+  "positive_future_rows": 21605,
+  "test_complete_opening_fraction": 0.9114046081172275,
+  "history_complete_opening_fraction": 0.3486470702744793,
+  "opening_capacity_valid_fraction": 0.9980533385244306,
+  "test_capacity_valid_fraction": 0.9996143834956136,
+  "capacity_ratio_median": 0.9851223397194814,
+  "capacity_ratio_p10": 0.6801263955233299,
+  "capacity_ratio_p90": 1.1450490610165123,
+  "capacity_ratio_within_10pct": 0.5700995140013886,
+  "oracle_operations_proxy_mase": 0.2520082133971836,
+  "oracle_caution": "Uses actual future operations only for an audit, never a test feature."
+}

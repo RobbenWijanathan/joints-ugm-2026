@@ -1,0 +1,10 @@
+{
+  "rows": 35959,
+  "future_zero_show_rows": 14330,
+  "proxy_mase": 0.4168483936340673,
+  "positive_capacity_ratio_median": 0.9854336494551875,
+  "positive_capacity_ratio_p10": 0.6795105884579893,
+  "positive_capacity_ratio_p90": 1.144416827939859,
+  "capacity_ratio_within_10_percent": 0.5738365362352397,
+  "interpretation": "Diagnostic only: tickets imply capacity = tickets/(shows*occupancy/100). Stability against opening capacity supports an approximate algebraic proxy, not proof that cinema capacity is fixed or that future occupancy is predictable."
+}

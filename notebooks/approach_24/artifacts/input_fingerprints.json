@@ -1,0 +1,13 @@
+{
+  "dataset\\holidays.csv": "d99f3abe28e099e3a63f5d8642fb77aaa6322766109f75df327a6839193c3561",
+  "dataset\\movies.csv": "d9506bb70231ee99f538b317e4012eb13776a9858f07a6cff102c377fa1ec07e",
+  "dataset\\sample_submission.csv": "9c4373d5543934b5cf1396ae88940822fef2e0d3db53b0b3e81a4f93c4b900a3",
+  "dataset\\test.csv": "11dbecc058ffcceb7573b19c13846f0672574c9d1c3e38955b53dc784604b971",
+  "dataset\\test_history.csv": "566618df9c7db88f38082b7cfc96f886c6b5f1758d9940e731da7394666542e5",
+  "dataset\\ticket_prices.csv": "de8df1a07957709a858be748c474587e3890091a6a6b36b642a7b7f059700b8b",
+  "dataset\\train.csv": "42099cd39bdbabb32bf756cf19d04908ecaa8d89774b3c658ac1442dc4c58bb5",
+  "notebooks\\approach_15\\approach_15.py": "48b656825cddb041488715fd16a8e62793429af7bdfdc51e042bdb29cd9c9e31",
+  "notebooks\\approach_15\\artifacts\\selection_oof.csv": "25b88816a10cba9cbaaf4d787000382ba48777b9a0e64d78ccc65f74ba4c4c3e",
+  "notebooks\\approach_15\\artifacts\\shadow_oof.csv": "1d3d5619ebc7fb740d609ba28e7c34ce2ce179b4938212bc7e7e22832d9420ae",
+  "notebooks\\approach_15\\artifacts\\submission_B.csv": "82705b46e69c12d79277918c188cf991d273cacb3f3fca1a6cf58ab4c7f6bca3"
+}

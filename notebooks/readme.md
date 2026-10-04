@@ -9,3 +9,4 @@ Each folder is one modeling experiment. Update its score only after running the 
 | [2](approach_2/approach_2.md) | Planned | Alternative model | — | No implementation yet. |
 | [3](approach_3/approach_3.md) | Planned | Stronger validation and tuning | — | No implementation yet. |
 | [4](approach_4/approach_4.md) | Planned | Ensemble | — | No implementation yet. |
+| [27](approach_27/approach_27.md) | Submitted | Rolling-window direct tickets + frozen A15-B blend | 0.892157 | Public 0.50565; five-fold ordinary OOF shown at left. |

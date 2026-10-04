@@ -1,0 +1,177 @@
+train: 138,959 rows; 0 missing cells
+test_history: 32,323 rows; 0 missing cells
+test: 72,611 rows; 0 missing cells
+sample_submission: 72,611 rows; 0 missing cells
+movies: 397 rows; 3 missing cells
+holidays: 366 rows; 348 missing cells
+ticket_prices: 207 rows; 0 missing cells
+Historical titles/pairs/target rows: 227 5137 35959
+Test titles/pairs/target rows: 160 10373 72611
+Complete D1-D3 pair fraction: historical 0.3486 test 0.9114
+Fold 1: 48 prior films, 19 validation films, 4,564 target rows
+Fold 2: 67 prior films, 15 validation films, 2,891 target rows
+Fold 3: 82 prior films, 35 validation films, 7,119 target rows
+Fold 4: 118 prior films, 35 validation films, 5,719 target rows
+Fold 5: 146 prior films, 43 validation films, 5,278 target rows
+Privileged audit: {'rows': 35959, 'future_zero_show_rows': 14330, 'proxy_mase': 0.4168483936340673, 'positive_capacity_ratio_median': 0.9854336494551875, 'positive_capacity_ratio_p10': 0.6795105884579893, 'positive_capacity_ratio_p90': 1.144416827939859, 'capacity_ratio_within_10_percent': 0.5738365362352397, 'interpretation': 'Diagnostic only: tickets imply capacity = tickets/(shows*occupancy/100). Stability against opening capacity supports an approximate algebraic proxy, not proof that cinema capacity is fixed or that future occupancy is predictable.'}
+Teacher cross-fit 1/25: 2025-04-15, 1,029 rows
+Teacher cross-fit 2/25: 2025-04-22, 1,897 rows
+Teacher cross-fit 3/25: 2025-04-29, 84 rows
+Teacher cross-fit 4/25: 2025-05-06, 308 rows
+Teacher cross-fit 5/25: 2025-05-13, 2,765 rows
+Teacher cross-fit 6/25: 2025-05-20, 1,134 rows
+Teacher cross-fit 7/25: 2025-05-27, 833 rows
+Teacher cross-fit 8/25: 2025-06-03, 2,079 rows
+Teacher cross-fit 9/25: 2025-06-10, 910 rows
+Teacher cross-fit 10/25: 2025-06-17, 2,562 rows
+Teacher cross-fit 11/25: 2025-06-24, 1,393 rows
+Teacher cross-fit 12/25: 2025-07-01, 2,079 rows
+Teacher cross-fit 13/25: 2025-07-08, 966 rows
+Teacher cross-fit 14/25: 2025-07-15, 1,134 rows
+Teacher cross-fit 15/25: 2025-07-22, 2,093 rows
+Teacher cross-fit 16/25: 2025-07-29, 231 rows
+Teacher cross-fit 17/25: 2025-08-05, 511 rows
+Teacher cross-fit 18/25: 2025-08-12, 1,960 rows
+Teacher cross-fit 19/25: 2025-08-19, 1,358 rows
+Teacher cross-fit 20/25: 2025-08-26, 1,281 rows
+Teacher cross-fit 21/25: 2025-09-02, 140 rows
+Teacher cross-fit 22/25: 2025-09-09, 1,463 rows
+Teacher cross-fit 23/25: 2025-09-16, 826 rows
+Soft targets: 29,036; burn-in excluded: 6,923
+Outer fold 1: all teachers and 25 matched students complete.
+Outer fold 2: all teachers and 25 matched students complete.
+Outer fold 3: all teachers and 25 matched students complete.
+Outer fold 4: all teachers and 25 matched students complete.
+Outer fold 5: all teachers and 25 matched students complete.
+Selected using folds 1-4: T4_lambda_0.50 matched baseline 0.5773638369625653 distilled 0.5112869385466645
+mlp_normal: fold 1 complete.
+mlp_normal: fold 2 complete.
+mlp_normal: fold 3 complete.
+mlp_normal: fold 4 complete.
+mlp_normal: fold 5 complete.
+mlp_distilled: fold 1 complete.
+mlp_distilled: fold 2 complete.
+mlp_distilled: fold 3 complete.
+mlp_distilled: fold 4 complete.
+mlp_distilled: fold 5 complete.
+Neural comparison complete; selected distilled student: mlp_distilled
+All GBDT final students fitted; inference used no privileged fields.
+              candidate  ordinary_oof  complete_oof  domain_oof  latest_fold  selection_score
+                     T4      0.550839      0.185280    0.237454     0.511315         0.220392
+                     T3      0.545707      0.185379    0.233589     0.507040         0.225466
+                     T1      0.625806      0.232128    0.275440     0.607065         0.253887
+                     T2      0.624212      0.213555    0.262865     0.602042         0.253996
+        blend_0.30_zero      0.894390      0.381135    0.480525     0.858614         0.454342
+        blend_0.40_zero      0.894213      0.378419    0.479809     0.856777         0.454664
+        blend_0.20_zero      0.895213      0.384580    0.481936     0.860786         0.454787
+        blend_0.50_zero      0.894774      0.376682    0.479946     0.855484         0.455895
+        blend_0.10_zero      0.896640      0.388779    0.484100     0.863364         0.456034
+        blend_0.10_free      0.899296      0.390189    0.484699     0.867033         0.457256
+        blend_0.20_free      0.900683      0.387462    0.483202     0.868145         0.457319
+                  A15_B      0.898637      0.393557    0.486777     0.866338         0.457866
+        blend_0.30_free      0.902899      0.385569    0.482551     0.869814         0.458297
+        blend_0.40_free      0.905949      0.384489    0.482681     0.872051         0.460132
+        blend_0.50_free      0.909957      0.384520    0.483850     0.874959         0.463053
+                     A9      0.910823      0.387932    0.482637     0.866056         0.465840
+          mlp_distilled      0.949419      0.399897    0.504677     0.899462         0.494618
+       normal_full_data      0.971847      0.439708    0.502231     0.975893         0.499902
+         T4_lambda_0.50      0.985796      0.433411    0.512183     0.940168         0.511287
+         T4_lambda_0.80      0.996672      0.425283    0.507204     0.938098         0.511503
+         T3_lambda_0.80      1.000598      0.423202    0.509608     0.919628         0.514348
+         T4_lambda_0.70      0.998553      0.442012    0.515145     0.949712         0.516588
+             mlp_normal      1.006617      0.404078    0.499995     0.889079         0.516627
+         T4_lambda_0.90      0.996993      0.417931    0.512825     0.918964         0.516695
+         T3_lambda_0.50      0.990594      0.444130    0.525034     0.958999         0.520229
+T4_lambda_0.50_reliable      0.993636      0.441099    0.516064     0.941418         0.521759
+         T4_lambda_0.60      0.998146      0.447833    0.519045     0.948523         0.522056
+         T2_lambda_0.70      0.993683      0.436321    0.514004     0.935088         0.525302
+         T2_lambda_0.90      1.008239      0.438785    0.514077     0.929485         0.527243
+         T3_lambda_0.60      0.993018      0.444530    0.528516     0.946251         0.529003
+         T2_lambda_0.60      1.000132      0.453888    0.521848     0.950264         0.531365
+         T3_lambda_0.90      1.001815      0.436631    0.523269     0.928880         0.531744
+         T1_lambda_0.90      1.001089      0.438973    0.524072     0.929679         0.535047
+         T4_lambda_0.30      0.993494      0.454892    0.545529     0.949638         0.535479
+         T2_lambda_0.30      0.988799      0.471381    0.532999     0.959310         0.535656
+         T3_lambda_0.70      1.001863      0.448553    0.530093     0.937674         0.538964
+         T1_lambda_0.80      1.000595      0.439322    0.528524     0.928504         0.540450
+         T2_lambda_0.80      1.004154      0.441488    0.524168     0.925401         0.541326
+           movie_expert      1.020178      0.507687    0.563065     1.027055         0.541363
+         T2_lambda_0.50      1.000070      0.469339    0.541097     0.954313         0.547196
+         T3_lambda_0.30      0.990212      0.467752    0.549073     0.959550         0.548648
+         T1_lambda_0.70      1.012576      0.455346    0.552799     0.950058         0.552314
+         T1_lambda_0.60      1.009334      0.451964    0.558650     0.936097         0.555530
+         normal_student      1.013121      0.472821    0.555433     0.923173         0.577364
+         T1_lambda_0.30      1.007418      0.477722    0.579128     0.942247         0.578038
+         T1_lambda_0.50      1.019434      0.485669    0.591164     0.963024         0.585101
+{
+  "seed": 2026,
+  "public_champion": {
+    "approach": "A15-B",
+    "score": 0.50631
+  },
+  "source_A15_sha256": "b4e2d81025c032acd0ac4fb5fb809f2ac03453ec0295becfb1cc3a66513f0ab6",
+  "params": {
+    "objective": "regression_l1",
+    "n_estimators": 120,
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_child_samples": 35,
+    "colsample_bytree": 0.9,
+    "reg_alpha": 0.1,
+    "reg_lambda": 3,
+    "random_state": 2026,
+    "n_jobs": 4,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "historical_rows": 35959,
+  "teacher_oof_rows": 29036,
+  "burn_in_rows_excluded": 6923,
+  "evaluation_rows": 25571,
+  "selection_rule": "Minimum average complete-history and frozen domain-weighted MASE on folds 1-4.",
+  "selected_uniform": "T4_lambda_0.50",
+  "selected_student": "mlp_distilled",
+  "selected_config": [
+    "T4",
+    0.5,
+    false
+  ],
+  "distillation_improves_selection": true,
+  "reliability_improves_selection": false,
+  "best_zero_preserving_blend": "blend_0.30_zero",
+  "conservative_blend": "blend_0.20_zero",
+  "stronger_blend": "blend_0.30_zero",
+  "best_free_blend": "blend_0.10_free",
+  "submission_pack": [
+    {
+      "file": "submission_A.csv",
+      "candidate": "mlp_distilled",
+      "rows": 72611,
+      "zero_rate": 0.17205382104639794,
+      "rows_changed_from_champion": 60507,
+      "sha256": "d6924646eb5579c290ceb73d150e117f2d3486e1e2cd79886273ae0248a67862"
+    },
+    {
+      "file": "submission_B.csv",
+      "candidate": "blend_0.20_zero",
+      "rows": 72611,
+      "zero_rate": 0.40734874881216343,
+      "rows_changed_from_champion": 41659,
+      "sha256": "1839fea4f00a1967f5339ee0b2d9e1b1c3d1d2b115308fe2459daffc7f4c2fb2"
+    },
+    {
+      "file": "submission_C.csv",
+      "candidate": "blend_0.30_zero",
+      "rows": 72611,
+      "zero_rate": 0.40734874881216343,
+      "rows_changed_from_champion": 42127,
+      "sha256": "7947551069e0563cca96abc9f27a92b5b290bb02206cc76b290b821f1384877b"
+    }
+  ],
+  "elapsed_seconds": 462.0299572944641,
+  "latest_fold_warning": "Selection excluded fold 5 in this experiment, but earlier approaches inspected it.",
+  "neural_status": "Tested normal and dual-loss MLP.",
+  "best_gbdt_student": "T4_lambda_0.50"
+}
+Final report, figures, model round-trip and submission checks complete.

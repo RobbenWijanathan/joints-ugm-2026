@@ -1,0 +1,72 @@
+{
+  "seed": 2026,
+  "public_champion": {
+    "approach": "A15-B",
+    "score": 0.50631
+  },
+  "source_A15_sha256": "b4e2d81025c032acd0ac4fb5fb809f2ac03453ec0295becfb1cc3a66513f0ab6",
+  "params": {
+    "objective": "regression_l1",
+    "n_estimators": 120,
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_child_samples": 35,
+    "colsample_bytree": 0.9,
+    "reg_alpha": 0.1,
+    "reg_lambda": 3,
+    "random_state": 2026,
+    "n_jobs": 4,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "historical_rows": 35959,
+  "teacher_oof_rows": 29036,
+  "burn_in_rows_excluded": 6923,
+  "evaluation_rows": 25571,
+  "selection_rule": "Minimum average complete-history and frozen domain-weighted MASE on folds 1-4.",
+  "selected_uniform": "T4_lambda_0.50",
+  "selected_student": "mlp_distilled",
+  "selected_config": [
+    "T4",
+    0.5,
+    false
+  ],
+  "distillation_improves_selection": true,
+  "reliability_improves_selection": false,
+  "best_zero_preserving_blend": "blend_0.30_zero",
+  "conservative_blend": "blend_0.20_zero",
+  "stronger_blend": "blend_0.30_zero",
+  "best_free_blend": "blend_0.10_free",
+  "submission_pack": [
+    {
+      "file": "submission_A.csv",
+      "candidate": "mlp_distilled",
+      "rows": 72611,
+      "zero_rate": 0.17205382104639794,
+      "rows_changed_from_champion": 60507,
+      "sha256": "d6924646eb5579c290ceb73d150e117f2d3486e1e2cd79886273ae0248a67862"
+    },
+    {
+      "file": "submission_B.csv",
+      "candidate": "blend_0.20_zero",
+      "rows": 72611,
+      "zero_rate": 0.40734874881216343,
+      "rows_changed_from_champion": 41659,
+      "sha256": "1839fea4f00a1967f5339ee0b2d9e1b1c3d1d2b115308fe2459daffc7f4c2fb2"
+    },
+    {
+      "file": "submission_C.csv",
+      "candidate": "blend_0.30_zero",
+      "rows": 72611,
+      "zero_rate": 0.40734874881216343,
+      "rows_changed_from_champion": 42127,
+      "sha256": "7947551069e0563cca96abc9f27a92b5b290bb02206cc76b290b821f1384877b"
+    }
+  ],
+  "elapsed_seconds": 465.49352407455444,
+  "latest_fold_warning": "Selection excluded fold 5 in this experiment, but earlier approaches inspected it.",
+  "neural_status": "Tested normal and dual-loss MLP.",
+  "best_gbdt_student": "T4_lambda_0.50",
+  "saved_inference_verified": true
+}

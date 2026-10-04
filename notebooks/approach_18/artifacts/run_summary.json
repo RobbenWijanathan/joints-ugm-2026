@@ -1,0 +1,37 @@
+{
+  "seed": 2026,
+  "source_approach15_sha256": "b4e2d81025c032acd0ac4fb5fb809f2ac03453ec0295becfb1cc3a66513f0ab6",
+  "anchor_parity_rows_different": 0,
+  "public_reference_only": {
+    "A9": 0.51756,
+    "A12_B": 0.5265,
+    "A15_B": 0.50631
+  },
+  "best_global_weight": 0.2,
+  "best_three_scale_weights": {
+    "50-200": 0.2,
+    "<=50": 0.2,
+    ">200": 0.1
+  },
+  "selected_scale_type": "scale_group_2",
+  "selected_scale_weights": {
+    "<=200": 0.2,
+    ">200": 0.1
+  },
+  "major_city_rule": "top quartile of unique cinemas before 2025-05-15",
+  "major_city_threshold": 3.0,
+  "major_city_count": 19,
+  "major_city_interaction_supported": false,
+  "broad_horizon_interaction_supported": false,
+  "correction_cap_supported": true,
+  "conservative_cap": "absolute_cap_200",
+  "learned_alpha_supported": false,
+  "submission_files": [
+    "submission_A.csv",
+    "submission_B.csv",
+    "submission_D.csv"
+  ],
+  "recommended_first": "submission_D.csv",
+  "recommended_second_if_first_improves": "submission_A.csv",
+  "note": "C is intentionally absent when the city interaction lacks support."
+}
